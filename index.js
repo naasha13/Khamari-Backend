@@ -3,7 +3,7 @@ import { port, db, mailer } from './runtime.js';
 import { runAuctionJobs } from './auction-service.js';
 import { runRefundJobs } from './routes/refunds.js';
 
-const server = app.listen(port, () => {
+const server =app.listen(port, () => {
   console.log(`Khamari API listening on http://localhost:${port} (${db ? 'Firestore connected' : 'Firestore unavailable — data APIs disabled'})`);
 });
 
