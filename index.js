@@ -4,9 +4,7 @@ import { runAuctionJobs } from './auction-service.js';
 import { runRefundJobs } from './routes/refunds.js';
 
 const server = app.listen(port, () => {
-  console.log(Khamari API listening on http://localhost:${port} (${db ? 'Firestore connected' : 'Firestore unavailable — data APIs disabled'}));
-});
-
+  console.log(`Khamari API listening on http://localhost:${port} (${db ? 'Firestore connected' : 'Firestore unavailable — data APIs disabled'})`);
 
 if (db && process.env.ENABLE_BACKGROUND_JOBS !== 'false') {
   let running = false;
