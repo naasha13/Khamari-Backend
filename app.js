@@ -1,4 +1,23 @@
 
+import registerAuthExtra from './routes/auth-extra.js';
+import registerPaymentRoutes from './routes/payments.js';
+import { app } from './runtime.js';
+import registerAuthRoutes from './routes/auth.js';
+import registerHealthRoutes from './routes/health.js';
+import registerProductsRoutes from './routes/products.js';
+import registerCategoriesRoutes from './routes/categories.js';
+import registerAuctionsRoutes from './routes/auctions.js';
+import registerOrdersRoutes from './routes/orders.js';
+import registerUploadRoutes from './routes/uploads.js';
+import registerCouponRoutes from './routes/coupons.js';
+import registerSellerRoutes from './routes/seller.js';
+import registerAccountRoutes from './routes/account.js';
+import registerAdminRoutes from './routes/admin.js';
+import registerEngageRoutes from './routes/engage.js';
+import registerRefundRoutes from './routes/refunds.js';
+import registerPreOrderRoutes from './routes/preorders.js';
+import registerSupportRoutes from './routes/support.js';
+
 registerAuthRoutes(app);
 registerAuthExtra(app);
 registerPaymentRoutes(app);
@@ -17,7 +36,7 @@ registerRefundRoutes(app);
 registerPreOrderRoutes(app);
 registerSupportRoutes(app);
 
-// API homepage
+// Homepage
 app.get('/', (req, res) => {
   res.json({
     message: 'Khamari API is running successfully!'
@@ -25,10 +44,13 @@ app.get('/', (req, res) => {
 });
 
 // 404 handler
-app.use((req, res) =>
-  res.status(404).json({ error: `Route not found: ${req.method} ${req.path}` })
-);
+app.use((req, res) => {
+  res.status(404).json({
+    error: `Route not found: ${req.method} ${req.path}`
+  });
+});
 
+// Error handler
 app.use((error, _req, res, _next) => {
   if (error.status && error.status >= 400 && error.status <= 599) {
     return res.status(error.status).json({ error: error.message });
