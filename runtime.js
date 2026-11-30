@@ -35,7 +35,7 @@ const configuredClientOrigins = String(process.env.CLIENT_ORIGIN || '')
   .filter(Boolean);
 
 const allowedOrigins = [
-'http://khamari-client.onrender.com',
+'https://khamari-client.onrender.com',
   'http://localhost:5173',
   'http://localhost:5174',
   'http://localhost:5175',
